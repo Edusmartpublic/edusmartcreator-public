@@ -273,30 +273,6 @@
       color: var(--muted);
     }
 
-    .search-clear {
-      border: 0;
-      background: transparent;
-      color: var(--muted);
-      width: 26px;
-      height: 26px;
-      border-radius: 99px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 0;
-      transition: background 0.15s, color 0.15s;
-    }
-
-    .search-clear:hover {
-      background: var(--line);
-      color: var(--ink);
-    }
-
-    .search-clear .lucide {
-      width: 14px;
-      height: 14px;
-    }
-
     .top-actions {
       margin-left: auto;
       display: flex;
@@ -1126,35 +1102,6 @@
       color: var(--muted);
     }
 
-    .guide-btn {
-      height: 46px;
-      border: 1px solid var(--line);
-      background: var(--paper);
-      color: var(--ink);
-      border-radius: 14px;
-      padding: 0 16px;
-      font-size: 12.5px;
-      font-weight: 600;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      white-space: nowrap;
-      box-shadow: var(--shadow-sm);
-      transition: border-color 0.16s, background 0.16s, color 0.16s;
-    }
-
-    .guide-btn .lucide {
-      width: 16px;
-      height: 16px;
-      color: var(--pink);
-    }
-
-    .guide-btn:hover {
-      background: var(--pink-soft);
-      border-color: var(--pink);
-      color: var(--pink-dark);
-    }
-
     .toolbar {
       display: flex;
       flex-direction: column;
@@ -1793,6 +1740,57 @@
       font-size: 13.5px;
       line-height: 1.65;
       max-width: 640px;
+      white-space: pre-line;
+    }
+
+    .about-icon.has-photo {
+      background-position: center;
+      background-size: cover;
+      border: 1px solid var(--line);
+    }
+
+    .about-modal-hero {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 16px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: var(--store-bg);
+      border: 1px solid var(--line);
+    }
+
+    .about-modal-avatar {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      background: var(--pink-soft);
+      color: var(--pink);
+      display: grid;
+      place-items: center;
+      flex: none;
+      background-position: center;
+      background-size: cover;
+      border: 1px solid var(--line);
+    }
+
+    .about-modal-avatar .lucide {
+      width: 22px;
+      height: 22px;
+    }
+
+    .about-modal-hero strong {
+      display: block;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .about-modal-hero small {
+      display: block;
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 2px;
     }
 
     .about-actions {
@@ -2408,10 +2406,6 @@
         align-items: stretch;
       }
 
-      .guide-btn {
-        justify-content: center;
-      }
-
       .account-btn span {
         display: none;
       }
@@ -2537,10 +2531,6 @@
       </span>
       <input id="globalSearch" type="search" placeholder="Cari produk digital, materi, atau kategori..."
         autocomplete="off" />
-      <button class="search-clear hidden" id="searchClearBtn" type="button" aria-label="Hapus pencarian"
-        title="Hapus pencarian">
-        <i data-lucide="x" aria-hidden="true"></i>
-      </button>
     </label>
 
     <div class="top-actions">
@@ -2575,9 +2565,6 @@
       </span>
       <input id="mobileSearchInput" type="search" placeholder="Cari produk digital, materi, atau kategori..."
         autocomplete="off" />
-      <button class="search-clear hidden" id="mobileSearchClearBtn" type="button" aria-label="Hapus pencarian">
-        <i data-lucide="x" aria-hidden="true"></i>
-      </button>
     </label>
   </div>
 
@@ -2645,7 +2632,7 @@
           <span id="routeNoticeText"></span>
         </div>
         <div class="route-notice-actions">
-          <a class="notice-btn primary" id="noticeActionLink" href="index.html">
+          <a class="notice-btn primary" id="noticeActionLink" href="/index.html">
             <i data-lucide="log-in" aria-hidden="true"></i>
             <span id="noticeActionText">Masuk</span>
           </a>
@@ -2727,15 +2714,7 @@
             </span>
             <input id="catalogSearchInput" type="search" placeholder="Cari produk, materi, atau keyword..."
               autocomplete="off" />
-            <button class="search-clear hidden" id="catalogSearchClearBtn" type="button" aria-label="Hapus pencarian">
-              <i data-lucide="x" aria-hidden="true"></i>
-            </button>
           </label>
-
-          <button class="guide-btn" type="button" data-action="help">
-            <i data-lucide="book-open" aria-hidden="true"></i>
-            <span>Tutorial / Panduan</span>
-          </button>
         </div>
 
         <div class="filter-section hidden" id="catalogFilterSection">
@@ -2768,27 +2747,10 @@
         </div>
       </section>
 
-      <!-- BERANDA DASHBOARD: KATEGORI RINGKAS + PRODUK PILIHAN -->
+      <!-- BERANDA DASHBOARD: PRODUK PILIHAN -->
       <section id="homeHighlights" class="section-block">
-        <div id="dashboardTopicsBlock" class="hidden" style="margin-bottom: 28px">
-          <div class="section-heading">
-            <div>
-              <div class="section-kicker">KATEGORI</div>
-              <h2 class="section-title">Jelajahi berdasarkan kategori</h2>
-            </div>
-
-            <button class="text-link" type="button" data-show-all>
-              <span>Lihat semua</span>
-              <i data-lucide="arrow-right" aria-hidden="true"></i>
-            </button>
-          </div>
-
-          <div class="topic-grid" id="dashboardTopicGrid"></div>
-        </div>
-
         <div class="section-heading">
           <div>
-            <div class="section-kicker">PILIHAN UNTUKMU</div>
             <h2 class="section-title">Produk pilihan</h2>
             <div class="section-sub">Beberapa rekomendasi terbaik dari toko ini.</div>
           </div>
@@ -2809,94 +2771,7 @@
 
       <!-- HOMEPAGE MODE -->
       <div id="homepageSections" class="hidden">
-        <section class="featured-grid section-block">
-          <div class="feature-panel">
-            <div class="feature-icon-wrap">
-              <i data-lucide="graduation-cap" aria-hidden="true"></i>
-            </div>
-            <div>
-              <div class="section-kicker">PILIHAN UNTUKMU</div>
-              <h3>Belajar jadi lebih seru</h3>
-              <p>
-                Koleksi digital untuk guru, orang tua, pendidik, dan kreator
-                yang siap digunakan kapan saja.
-              </p>
-              <button class="panel-cta" type="button" data-show-all>
-                <span>Jelajahi semua produk</span>
-                <i data-lucide="arrow-right" aria-hidden="true"></i>
-              </button>
-            </div>
-          </div>
-
-          <div class="feature-panel">
-            <div class="feature-icon-wrap alt">
-              <i data-lucide="gift" aria-hidden="true"></i>
-            </div>
-            <div>
-              <div class="section-kicker">KOLEKSI TERBARU</div>
-              <h3>Temukan inspirasi baru</h3>
-              <p>
-                Jelajahi materi dan tools terbaru yang siap mendukung
-                kreativitas serta produktivitasmu.
-              </p>
-              <button class="panel-cta" type="button" data-show-latest>
-                <span>Lihat produk terbaru</span>
-                <i data-lucide="arrow-right" aria-hidden="true"></i>
-              </button>
-            </div>
-          </div>
-        </section>
-
-        <section class="section-block" id="homeCategoriesSection">
-          <div class="section-heading">
-            <div>
-              <div class="section-kicker">EXPLORE BY TOPIC</div>
-              <h2 class="section-title">Jelajahi berdasarkan kategori</h2>
-            </div>
-
-            <button class="text-link" type="button" data-show-all>
-              <span>Lihat semua</span>
-              <i data-lucide="arrow-right" aria-hidden="true"></i>
-            </button>
-          </div>
-
-          <div class="topic-grid" id="homeTopicGrid"></div>
-        </section>
-
-        <section class="section-block" id="homeFeaturedSection">
-          <div class="section-heading">
-            <div>
-              <div class="section-kicker">PILIHAN ADMIN</div>
-              <h2 class="section-title">Produk Unggulan</h2>
-              <div class="section-sub">Koleksi pilihan terbaik dari toko ini.</div>
-            </div>
-
-            <button class="text-link" type="button" data-show-all>
-              <span>Lihat semua</span>
-              <i data-lucide="arrow-right" aria-hidden="true"></i>
-            </button>
-          </div>
-
-          <div class="product-grid" id="featuredGrid"></div>
-        </section>
-
-        <section class="section-block" id="homeLatestSection">
-          <div class="section-heading">
-            <div>
-              <div class="section-kicker">BARU DITAMBAHKAN</div>
-              <h2 class="section-title">Produk Terbaru</h2>
-            </div>
-
-            <button class="text-link" type="button" data-show-latest>
-              <span>Lihat semua</span>
-              <i data-lucide="arrow-right" aria-hidden="true"></i>
-            </button>
-          </div>
-
-          <div class="product-grid" id="latestGrid"></div>
-        </section>
-
-        <!-- KATALOG LENGKAP DI HOMEPAGE (TANPA PINDAH KE DASHBOARD) -->
+        <!-- Katalog homepage hanya menampilkan semua produk dalam satu koleksi. -->
         <section class="section-block" id="homeCatalogSection">
           <div class="section-heading">
             <div>
@@ -2932,7 +2807,7 @@
 
         <section class="about-panel section-block" id="aboutSection">
           <div class="about-left">
-            <div class="about-icon">
+            <div class="about-icon" id="aboutIcon">
               <i data-lucide="heart" aria-hidden="true"></i>
             </div>
             <div>
@@ -2994,8 +2869,6 @@
             <div class="footer-links">
               <button class="footer-link" type="button" data-page="home">Beranda</button>
               <button class="footer-link" type="button" data-page="all-products">Semua Produk</button>
-              <button class="footer-link" type="button" data-action="featured">Produk Unggulan</button>
-              <button class="footer-link" type="button" data-action="latest">Produk Terbaru</button>
             </div>
           </div>
 
@@ -3083,6 +2956,16 @@
       </div>
 
       <div class="modal-body">
+        <div class="about-modal-hero">
+          <div class="about-modal-avatar" id="aboutModalAvatar">
+            <i data-lucide="store" aria-hidden="true"></i>
+          </div>
+          <div>
+            <strong id="aboutModalBrand">EduSmart</strong>
+            <small id="aboutModalTagline">Produk Digital</small>
+          </div>
+        </div>
+
         <p class="detail-desc" id="aboutModalDesc"></p>
 
         <div class="about-stats">
@@ -3092,7 +2975,7 @@
             </span>
             <div>
               <strong id="aboutStatProducts">0</strong>
-              <small>Produk aktif</small>
+              <small>Produk tersedia</small>
             </div>
           </div>
 
@@ -3102,7 +2985,7 @@
             </span>
             <div>
               <strong id="aboutStatCategories">0</strong>
-              <small>Kategori tersedia</small>
+              <small>Kategori pilihan</small>
             </div>
           </div>
         </div>
@@ -3112,10 +2995,9 @@
             <i data-lucide="share-2" aria-hidden="true"></i>
             <span>Salin Link Toko</span>
           </button>
-          <a class="modal-btn-secondary dashboard-only-link" href="dashboard/about.html">
-            <i data-lucide="settings" aria-hidden="true"></i>
-            <span>Kelola Profil</span>
-          </a>
+          <button class="modal-btn-secondary" type="button" data-close-modal="aboutModal">
+            <span>Tutup</span>
+          </button>
         </div>
       </div>
     </div>
@@ -3141,13 +3023,21 @@
         <div class="faq-list">
           <div class="faq-item open">
             <button class="faq-trigger" type="button" aria-expanded="true">
-              <span>Bagaimana cara membuka atau mengunduh produk digital?</span>
+              <span>Bagaimana cara membuka atau mengakses produk digital di <span data-brand-inline>toko ini</span>?</span>
               <i data-lucide="chevron-down" aria-hidden="true"></i>
             </button>
             <div class="faq-answer">
-              Klik tombol <strong>Kunjungi</strong> pada kartu produk atau buka
-              <strong>Detail Produk</strong> terlebih dahulu untuk membaca
-              deskripsi lengkap sebelum menuju tautan materi.
+              Pilih produk yang kamu butuhkan, klik tombol <strong>Detail</strong> (ikon mata) atau judul produk untuk membaca informasi lengkap, lalu klik tombol <strong>Kunjungi</strong> untuk membuka tautan materi.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-trigger" type="button" aria-expanded="false">
+              <span>Bagaimana cara mencari materi atau kategori tertentu?</span>
+              <i data-lucide="chevron-down" aria-hidden="true"></i>
+            </button>
+            <div class="faq-answer">
+              Gunakan kolom pencarian di bagian atas halaman atau katalog untuk mengetikkan judul, topik, maupun jenis materi. Kamu juga dapat memfilter berdasarkan kategori dan mengurutkan daftar dari yang terbaru atau sesuai abjad.
             </div>
           </div>
 
@@ -3157,43 +3047,26 @@
               <i data-lucide="chevron-down" aria-hidden="true"></i>
             </button>
             <div class="faq-answer">
-              Gunakan tombol ikon <strong>Salin Link</strong> di setiap kartu
-              produk untuk menyalin tautan produk, atau klik tombol
-              <strong>Bagikan Toko</strong> untuk menyalin tautan katalog toko.
+              Klik ikon <strong>Salin Link</strong> pada kartu produk untuk menyalin tautan materi tersebut, atau gunakan tombol <strong>Salin Link Toko</strong> untuk membagikan katalog <span data-brand-inline>toko ini</span> kepada orang lain.
             </div>
           </div>
 
           <div class="faq-item">
             <button class="faq-trigger" type="button" aria-expanded="false">
-              <span>Apa perbedaan mode Dashboard dan Homepage?</span>
+              <span>Bagaimana jika tautan materi belum bisa dibuka?</span>
               <i data-lucide="chevron-down" aria-hidden="true"></i>
             </button>
             <div class="faq-answer">
-              Mode <strong>Dashboard</strong> menampilkan navigasi sidebar
-              kategori untuk pencarian cepat, sedangkan mode
-              <strong>Homepage</strong> menampilkan etalase penuh dengan
-              sorotan kategori, produk unggulan, dan profil toko.
-            </div>
-          </div>
-
-          <div class="faq-item">
-            <button class="faq-trigger" type="button" aria-expanded="false">
-              <span>Di mana saya bisa mengubah tema, logo, banner, dan produk?</span>
-              <i data-lucide="chevron-down" aria-hidden="true"></i>
-            </button>
-            <div class="faq-answer">
-              Masuk ke halaman <strong>Dashboard</strong> melalui tombol di
-              pojok kanan atas, lalu pilih menu <em>Settings & Tampilan</em>,
-              <em>Kategori Produk</em>, atau <em>Semua Produk</em>.
+              Pastikan koneksi internet stabil dan browser mengizinkan pembukaan tab baru. Jika tautan materi sedang diperbarui atau memerlukan akses khusus, silakan cek kembali beberapa saat lagi.
             </div>
           </div>
         </div>
 
         <div class="modal-actions">
-          <a class="modal-btn-primary dashboard-only-link" href="dashboard/settings.html">
-            <i data-lucide="settings" aria-hidden="true"></i>
-            <span>Pengaturan Toko</span>
-          </a>
+          <button class="modal-btn-primary" type="button" data-action="share-store">
+            <i data-lucide="share-2" aria-hidden="true"></i>
+            <span>Salin Link Toko</span>
+          </button>
           <button class="modal-btn-secondary" type="button" data-close-modal="helpModal">
             <span>Tutup</span>
           </button>
@@ -3209,9 +3082,10 @@
 
   <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
   <script type="module">
-    import { configured, supabase } from "./assets/js/supabase.js";
-    import { normalizeDriveUrl } from "./assets/js/drive-url.js";
-    import { applyWorkspaceTheme } from "./assets/js/theme.js";
+    import { configured, supabase } from "/assets/js/supabase.js";
+    import { normalizeDriveUrl } from "/assets/js/drive-url.js";
+    import { applyWorkspaceTheme } from "/assets/js/theme.js";
+    import { slugifyStoreName, syncWorkspaceSlug } from "/assets/js/slug.js";
 
     /*
       Data Store dibaca dari workspace yang dipilih di dashboard.
@@ -3255,8 +3129,11 @@
     let STORE_CONFIG = {
       brand_name: "",
       brand_description: "",
+      about_name: "",
+      about_description: "",
       footer_text: "",
       logo_url: "",
+      profile_image_url: "",
       banner_title: "",
       banner_description: "",
       banner_url: "",
@@ -3459,33 +3336,49 @@
         );
       }
 
-      const workspaceId =
-        STORE_ROUTE.workspaceId ||
-        localStorage.getItem("ikanuraisma_active_workspace");
+      const savedWorkspaceId = localStorage.getItem(
+        "ikanuraisma_active_workspace",
+      );
 
       let workspaceQuery = supabase
         .from("workspaces")
-        .select("id,name,slug,description")
+        .select("id,owner_id,name,slug,description")
         .limit(1);
 
-      if (workspaceId) {
-        workspaceQuery = workspaceQuery.eq("id", workspaceId);
-      } else if (STORE_ROUTE.slug) {
+      if (STORE_ROUTE.slug) {
         workspaceQuery = workspaceQuery.eq("slug", STORE_ROUTE.slug);
+      } else if (STORE_ROUTE.workspaceId) {
+        workspaceQuery = workspaceQuery.eq("id", STORE_ROUTE.workspaceId);
+      } else if (savedWorkspaceId) {
+        workspaceQuery = workspaceQuery.eq("id", savedWorkspaceId);
       } else {
         workspaceQuery = workspaceQuery.order("created_at", {
           ascending: false,
         });
       }
 
-      const { data: workspace, error: workspaceError } =
+      let { data: workspace, error: workspaceError } =
         await workspaceQuery.maybeSingle();
       if (workspaceError) throw workspaceError;
+
+      // Fallback jika slug lama sudah diperbarui menjadi nama toko bersih
+      if (!workspace && STORE_ROUTE.slug && savedWorkspaceId) {
+        const fallback = await supabase
+          .from("workspaces")
+          .select("id,owner_id,name,slug,description")
+          .eq("id", savedWorkspaceId)
+          .maybeSingle();
+        if (fallback.error) throw fallback.error;
+        workspace = fallback.data;
+      }
+
       if (!workspace) {
         throw new Error(
           "Workspace Store tidak ditemukan. Pilih workspace dari dashboard terlebih dahulu.",
         );
       }
+
+      localStorage.setItem("ikanuraisma_active_workspace", workspace.id);
 
       const [
         settingsResult,
@@ -3527,15 +3420,55 @@
       if (queryError) throw queryError;
 
       const settings = settingsResult.data || {};
+      const resolvedBrandName = settings.brand_name?.trim() || workspace.name;
+      const desiredSlug = slugifyStoreName(resolvedBrandName);
+
+      if (
+        desiredSlug &&
+        workspace.slug !== desiredSlug &&
+        session.user.id === workspace.owner_id
+      ) {
+        const syncedSlug = await syncWorkspaceSlug(
+          supabase,
+          workspace.id,
+          resolvedBrandName,
+        );
+        if (syncedSlug) {
+          workspace.slug = syncedSlug;
+        }
+      }
+
+      if (workspace.slug) {
+        const cleanPath = `/store/${encodeURIComponent(workspace.slug)}`;
+        const viewQuery = STORE_ROUTE.view
+          ? `?view=${encodeURIComponent(STORE_ROUTE.view)}`
+          : "";
+        if (
+          window.location.pathname !== cleanPath ||
+          window.location.search !== viewQuery
+        ) {
+          window.history.replaceState({}, "", `${cleanPath}${viewQuery}`);
+        }
+      }
+
       STORE_CONFIG = {
         ...STORE_CONFIG,
-        brand_name: settings.brand_name?.trim() || workspace.name,
+        brand_name: resolvedBrandName,
         brand_description:
           settings.brand_description?.trim() ||
-          workspace.description ||
+          workspace.description?.trim() ||
           "Koleksi produk digital pilihan.",
+        about_name:
+          workspace.name?.trim() ||
+          settings.brand_name?.trim() ||
+          "",
+        about_description:
+          workspace.description?.trim() ||
+          settings.brand_description?.trim() ||
+          "",
         footer_text: settings.footer_text?.trim() || "",
         logo_url: normalizeDriveUrl(settings.logo_url || ""),
+        profile_image_url: normalizeDriveUrl(settings.profile_image_url || ""),
         banner_title: settings.banner_title?.trim() || workspace.name,
         banner_description:
           settings.banner_description?.trim() ||
@@ -3689,45 +3622,6 @@
     // =========================================
     // 7. RENDER KATEGORI, SIDEBAR & FILTER PILLS
     // =========================================
-
-    function renderTopics(targetId) {
-      const target = $(targetId);
-      if (!target) return;
-
-      if (!CATEGORIES.length) {
-        target.innerHTML = `
-            <div class="empty" style="padding: 28px 18px">
-              <div class="empty-ico"><i data-lucide="folder" aria-hidden="true"></i></div>
-              <b>Belum ada kategori aktif</b>
-              <p>Tambahkan kategori dari dashboard untuk mengelompokkan koleksi produkmu.</p>
-            </div>
-          `;
-        refreshIcons();
-        return;
-      }
-
-      target.innerHTML = CATEGORIES.map((c) => {
-        const count = categoryProductCount(c.id);
-        return `
-            <button
-              class="topic"
-              type="button"
-              data-topic="${escapeHTML(c.id)}"
-              style="--topic-bg:${escapeHTML(c.color)}"
-            >
-              <span class="topic-icon">
-                <i data-lucide="${escapeHTML(c.icon)}" aria-hidden="true"></i>
-              </span>
-              <span class="topic-copy">
-                <strong>${escapeHTML(c.name)}</strong>
-                <small>${count} produk</small>
-              </span>
-            </button>
-          `;
-      }).join("");
-
-      refreshIcons();
-    }
 
     function renderSidebar() {
       const container = $("sidebarCategories");
@@ -3890,17 +3784,14 @@
             <b>${hasActiveFilters ? "Produk tidak ditemukan" : "Belum ada produk tersedia"}</b>
             <p>${hasActiveFilters
           ? "Coba gunakan kata kunci lain atau ubah filter pencarian."
-          : "Tambahkan produk digital pertamamu melalui halaman Dashboard."
+          : "Koleksi produk digital sedang disiapkan. Silakan cek kembali beberapa saat lagi."
         }</p>
             ${hasActiveFilters
           ? `<button class="reset-filter-btn" type="button" data-reset-filters>
                     <i data-lucide="refresh-cw" aria-hidden="true"></i>
                     <span>${catalogScope === "category" ? "Reset filter" : "Tampilkan semua produk"}</span>
                   </button>`
-          : `<a class="notice-btn primary dashboard-only-link" href="dashboard/products.html">
-                    <i data-lucide="plus" aria-hidden="true"></i>
-                    <span>Tambah Produk di Dashboard</span>
-                  </a>`
+          : ""
         }
           </div>
         `;
@@ -3927,21 +3818,7 @@
       $("resetFilterBtn").classList.toggle("hidden", !hasResettableFilters);
 
       const featured = PRODUCTS.filter((p) => p.featured).slice(0, 4);
-      const latest = [...PRODUCTS]
-        .sort((a, b) =>
-          String(b.created_at || "").localeCompare(String(a.created_at || "")),
-        )
-        .slice(0, 4);
-
-      const homeItems = (featured.length ? featured : latest).slice(0, 4);
-
-      $("featuredGrid").innerHTML = featured.length
-        ? featured.map(productCard).join("")
-        : emptyProductsMarkup(false);
-
-      $("latestGrid").innerHTML = latest.length
-        ? latest.map(productCard).join("")
-        : emptyProductsMarkup(false);
+      const homeItems = (featured.length ? featured : PRODUCTS).slice(0, 4);
 
       $("homeFeaturedGrid").innerHTML = homeItems.length
         ? homeItems.map(productCard).join("")
@@ -4065,11 +3942,6 @@
       $("dashboardCatalog").classList.toggle("hidden", !isAll || isHomepage);
       $("homepageSections").classList.toggle("hidden", !isHomepage);
 
-      $("dashboardTopicsBlock").classList.toggle(
-        "hidden",
-        CATEGORIES.length === 0,
-      );
-
       renderCategoryBanner();
 
       const brand = STORE_CONFIG.brand_name || "EduSmart";
@@ -4106,16 +3978,6 @@
         currentMode === "dashboard",
       );
       $("homepageMode").classList.toggle("active", currentMode === "homepage");
-
-      if (currentMode === "homepage") {
-        renderTopics("homeTopicGrid");
-        $("homeCategoriesSection").classList.toggle(
-          "hidden",
-          CATEGORIES.length === 0,
-        );
-      } else {
-        renderTopics("dashboardTopicGrid");
-      }
 
       setPage(currentPage);
       closeMobileDrawer();
@@ -4164,8 +4026,8 @@
         notice.classList.remove("hidden");
         $("routeNoticeText").textContent = STORE_LOAD_ERROR;
         $("noticeActionLink").href = HAS_SESSION
-          ? "dashboard/index.html"
-          : "index.html";
+          ? "/dashboard/index.html"
+          : "/index.html";
         $("noticeActionText").textContent = HAS_SESSION
           ? "Buka Dashboard"
           : "Masuk";
@@ -4180,10 +4042,47 @@
       $("heroDescription").textContent =
         c.banner_description || displayDesc;
 
-      $("aboutTitle").textContent = `Tentang ${displayBrand}`;
-      $("aboutModalTitle").textContent = `Tentang ${displayBrand}`;
-      $("aboutDescription").textContent = displayDesc;
-      $("aboutModalDesc").textContent = displayDesc;
+      const aboutTitleName = c.about_name || displayBrand;
+      const aboutFullDesc = c.about_description || displayDesc;
+      const aboutAvatarUrl = c.profile_image_url || c.logo_url;
+
+      $("aboutTitle").textContent = `Tentang ${aboutTitleName}`;
+      $("aboutModalTitle").textContent = `Tentang ${aboutTitleName}`;
+      $("aboutModalBrand").textContent = aboutTitleName;
+      $("aboutModalTagline").textContent =
+        c.brand_description && c.brand_description !== aboutFullDesc
+          ? c.brand_description
+          : "Produk Digital";
+      $("aboutDescription").textContent = aboutFullDesc;
+      $("aboutModalDesc").textContent = aboutFullDesc;
+
+      document.querySelectorAll("[data-brand-inline]").forEach((el) => {
+        el.textContent = displayBrand;
+      });
+
+      const aboutIcon = $("aboutIcon");
+      if (aboutIcon) {
+        if (aboutAvatarUrl) {
+          aboutIcon.classList.add("has-photo");
+          aboutIcon.style.backgroundImage = `url('${aboutAvatarUrl}')`;
+          aboutIcon.innerHTML = "";
+        } else {
+          aboutIcon.classList.remove("has-photo");
+          aboutIcon.style.backgroundImage = "";
+          aboutIcon.innerHTML = `<i data-lucide="heart" aria-hidden="true"></i>`;
+        }
+      }
+
+      const aboutModalAvatar = $("aboutModalAvatar");
+      if (aboutModalAvatar) {
+        if (aboutAvatarUrl) {
+          aboutModalAvatar.style.backgroundImage = `url('${aboutAvatarUrl}')`;
+          aboutModalAvatar.innerHTML = "";
+        } else {
+          aboutModalAvatar.style.backgroundImage = "";
+          aboutModalAvatar.innerHTML = `<i data-lucide="store" aria-hidden="true"></i>`;
+        }
+      }
 
       $("footerDescription").textContent = c.footer_text || displayDesc;
 
@@ -4372,10 +4271,6 @@
       if ($("catalogSearchInput").value !== value) {
         $("catalogSearchInput").value = value;
       }
-      const hasValue = value.length > 0;
-      $("searchClearBtn").classList.toggle("hidden", !hasValue);
-      $("mobileSearchClearBtn").classList.toggle("hidden", !hasValue);
-      $("catalogSearchClearBtn").classList.toggle("hidden", !hasValue);
     }
 
     function handleSearchInput(rawValue) {
@@ -4583,7 +4478,7 @@
 
       // Produk tanpa tautan
       if (e.target.closest("[data-demo]")) {
-        toast("Produk ini belum memiliki tautan tujuan. Atur URL produk di Dashboard.");
+        toast("Tautan untuk produk ini belum tersedia saat ini.");
         return;
       }
 
@@ -4628,62 +4523,14 @@
         return;
       }
 
-      // Tombol Lihat Produk Terbaru
-      if (e.target.closest("[data-show-latest]")) {
-        catalogScope = "all";
-        activeCategory = "all";
-        activeSubcategory = "all";
-        currentSort = "newest";
-        $("sortSelect").value = "newest";
-        if ($("homeSortSelect")) $("homeSortSelect").value = "newest";
-        if (currentMode === "homepage") {
-          renderCatalog();
-          $("homeCatalogSection").scrollIntoView({
-            behavior: "smooth",
-            block: "start",
-          });
-          return;
-        }
-        setPage("all-products");
-        window.scrollTo({ top: 0, behavior: "smooth" });
-        return;
-      }
-
-      // Produk Unggulan / Terbaru dari footer
-      if (e.target.closest('[data-action="featured"]')) {
-        if (currentMode === "homepage") {
-          $("homeFeaturedSection").scrollIntoView({ behavior: "smooth" });
-        } else {
-          catalogScope = "all";
-          activeCategory = "all";
-          setPage("home");
-          $("homeHighlights").scrollIntoView({ behavior: "smooth" });
-        }
-        return;
-      }
-
-      if (e.target.closest('[data-action="latest"]')) {
-        if (currentMode === "homepage") {
-          $("homeLatestSection").scrollIntoView({ behavior: "smooth" });
-        } else {
-          catalogScope = "all";
-          activeCategory = "all";
-          currentSort = "newest";
-          $("sortSelect").value = "newest";
-          setPage("all-products");
-          window.scrollTo({ top: 0, behavior: "smooth" });
-        }
-        return;
-      }
-
       // Kategori dari footer
       if (e.target.closest('[data-action="categories"]')) {
         if (currentMode === "homepage") {
-          if (CATEGORIES.length) {
-            $("homeCategoriesSection").scrollIntoView({ behavior: "smooth" });
-          } else {
-            $("homeCatalogSection").scrollIntoView({ behavior: "smooth" });
-          }
+          catalogScope = "all";
+          activeCategory = "all";
+          activeSubcategory = "all";
+          renderCatalog();
+          $("homeCatalogSection").scrollIntoView({ behavior: "smooth" });
         } else {
           catalogScope = "all";
           activeCategory = "all";
@@ -4764,21 +4611,6 @@
       handleSearchInput(e.target.value),
     );
 
-    $("searchClearBtn").addEventListener("click", () => {
-      handleSearchInput("");
-      $("globalSearch").focus();
-    });
-
-    $("mobileSearchClearBtn").addEventListener("click", () => {
-      handleSearchInput("");
-      $("mobileSearchInput").focus();
-    });
-
-    $("catalogSearchClearBtn").addEventListener("click", () => {
-      handleSearchInput("");
-      $("catalogSearchInput").focus();
-    });
-
     $("mobileSearchToggle").addEventListener("click", () => {
       const bar = $("mobileSearchBar");
       const isOpen = bar.classList.toggle("open");
@@ -4834,8 +4666,8 @@
     // Tombol Akun / Dashboard
     $("accountBtn").addEventListener("click", () => {
       window.location.href = HAS_SESSION
-        ? "dashboard/index.html"
-        : "index.html";
+        ? "/dashboard/index.html"
+        : "/index.html";
     });
 
     // Pengurutan produk (tanpa memutasi array asli)

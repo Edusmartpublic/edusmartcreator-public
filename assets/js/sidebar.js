@@ -1,6 +1,7 @@
 import { supabase, configured } from "./supabase.js";
 import { applyWorkspaceTheme } from "./theme.js";
 import { normalizeDriveUrl } from "./drive-url.js";
+import { slugifyStoreName, syncWorkspaceSlug } from "./slug.js";
 
 const mount = document.querySelector("#app-sidebar");
 
@@ -195,7 +196,9 @@ function renderSidebar(categories = [], workspaces = []) {
           )}
 
           ${navLink(
-            `../store.html?workspace=${encodeURIComponent(currentWorkspace?.id || "")}`,
+            currentWorkspace?.slug
+              ? `/store/${encodeURIComponent(currentWorkspace.slug)}`
+              : "/store.html",
             "store",
             "Store",
             page,
@@ -483,7 +486,7 @@ async function initSidebar() {
     // AMBIL WORKSPACE
     const { data: workspaces, error: workspaceError } = await supabase
       .from("workspaces")
-      .select("id, name, slug")
+      .select("id, owner_id, name, slug")
       .order("created_at", { ascending: false });
 
     if (workspaceError) {
@@ -519,6 +522,25 @@ async function initSidebar() {
     }
 
     workspaceSettings = settings || {};
+
+    // Sinkronkan slug agar hanya mengikuti nama toko tanpa akhiran acak
+    const desiredStoreName =
+      workspaceSettings?.brand_name?.trim() || currentWorkspace?.name || "";
+    const desiredSlug = slugifyStoreName(desiredStoreName);
+    if (
+      desiredSlug &&
+      currentWorkspace.slug !== desiredSlug &&
+      currentUser?.id === currentWorkspace.owner_id
+    ) {
+      const syncedSlug = await syncWorkspaceSlug(
+        supabase,
+        currentWorkspace.id,
+        desiredStoreName,
+      );
+      if (syncedSlug) {
+        currentWorkspace.slug = syncedSlug;
+      }
+    }
 
     // TERAPKAN TEMA GLOBAL PADA SEMUA HALAMAN
     applyWorkspaceTheme(workspaceSettings);

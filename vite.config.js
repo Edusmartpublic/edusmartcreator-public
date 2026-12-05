@@ -1,6 +1,27 @@
 import { defineConfig } from 'vite';
 
+function rewriteStorePath(req, _res, next) {
+  if (req.url) {
+    const [pathname, search = ''] = req.url.split('?');
+    if (/^\/store\/[^/]+\/?$/.test(pathname) && !pathname.includes('.')) {
+      req.url = `/store.html${search ? `?${search}` : ''}`;
+    }
+  }
+  next();
+}
+
+const storeSlugRewritePlugin = {
+  name: 'store-slug-rewrite',
+  configureServer(server) {
+    server.middlewares.use(rewriteStorePath);
+  },
+  configurePreviewServer(server) {
+    server.middlewares.use(rewriteStorePath);
+  }
+};
+
 export default defineConfig({
+  plugins: [storeSlugRewritePlugin],
   server: {
     host: '0.0.0.0',
     port: 5173,

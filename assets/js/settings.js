@@ -1,6 +1,7 @@
 import { supabase, configured } from "./supabase.js";
 import { applyWorkspaceTheme } from "./theme.js";
 import { normalizeDriveUrl } from "./drive-url.js";
+import { syncWorkspaceSlug } from "./slug.js";
 
 const $ = (selector) => document.querySelector(selector);
 
@@ -554,9 +555,28 @@ async function saveSettings() {
       loadedFooterText = footerText;
     }
 
+    let updatedSlug = null;
+    if (payload.brand_name) {
+      updatedSlug = await syncWorkspaceSlug(
+        supabase,
+        workspaceId,
+        payload.brand_name,
+      );
+
+      if (updatedSlug) {
+        const selectedOption = $("#workspace-select")?.selectedOptions?.[0];
+        if (selectedOption) {
+          const baseName = selectedOption.textContent.replace(/\s*\(\/[^)]+\)$/, "");
+          selectedOption.textContent = `${baseName} (/${updatedSlug})`;
+        }
+      }
+    }
+
     setMessage(
       "#save-message",
-      "Pengaturan toko berhasil disimpan untuk workspace ini.",
+      updatedSlug
+        ? `Pengaturan toko berhasil disimpan. URL toko: /store/${updatedSlug}`
+        : "Pengaturan toko berhasil disimpan untuk workspace ini.",
     );
   } catch (error) {
     console.error("Gagal menyimpan pengaturan:", error);
